@@ -158,8 +158,8 @@ const MonsterArenaScreen = ({ navigation }) => {
         
         <TouchableOpacity
           style={[styles.controlButton, styles.incrementButton]}
-          onPress={() => updateMonsterCount(areaId, monsterIndex, 1)}
-          disabled={monster.captured >= monster.required}
+          onPress={() => updateMonsterCount(monster.id, 1)}
+          disabled={monster.captured >= area.requiredCaptures}
         >
           <Ionicons name="add" size={16} color="white" />
         </TouchableOpacity>
