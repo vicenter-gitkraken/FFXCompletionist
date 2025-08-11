@@ -170,7 +170,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           <Ionicons name="checkmark-circle" size={20} color={colors.successGreen} />
         </View>
       )}
-    </View>
+    </TouchableOpacity>
   );
 
   const AreaCard = ({ area }) => {
@@ -297,16 +297,16 @@ const MonsterArenaScreen = ({ navigation }) => {
         
         <View style={styles.statsContainer}>
           <View style={styles.statItem}>
-            <Text style={styles.statNumber}>{completedAreas}/{totalAreas}</Text>
+            <Text style={styles.statNumber}>{stats.completedAreas}/{stats.totalAreas}</Text>
             <Text style={styles.statLabel}>Áreas Completadas</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statNumber}>{totalProgress.captured}</Text>
+            <Text style={styles.statNumber}>{stats.totalCaptured}</Text>
             <Text style={styles.statLabel}>Total Capturados</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statNumber}>{totalProgress.total}</Text>
-            <Text style={styles.statLabel}>Total Requeridos</Text>
+            <Text style={styles.statNumber}>{stats.completionPercentage}%</Text>
+            <Text style={styles.statLabel}>Progreso</Text>
           </View>
         </View>
       </View>
@@ -345,6 +345,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.darkBlue,
+  },
+  loadingContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    color: colors.lightBlue,
+    fontSize: 16,
+    marginTop: 16,
   },
   header: {
     backgroundColor: colors.cardBackground,
@@ -495,7 +504,7 @@ const styles = StyleSheet.create({
   monsterRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     paddingHorizontal: 12,
     backgroundColor: colors.accent,
     borderRadius: 8,
@@ -510,10 +519,15 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     marginBottom: 2,
   },
+  monsterProgress: {
+    fontSize: 12,
+    color: colors.lightBlue,
+    marginBottom: 4,
+  },
   bribeInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    marginBottom: 2,
   },
   bribeText: {
     fontSize: 11,
@@ -521,9 +535,15 @@ const styles = StyleSheet.create({
     marginLeft: 4,
     fontStyle: 'italic',
   },
-  monsterProgress: {
-    fontSize: 12,
+  locationInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  locationText: {
+    fontSize: 10,
     color: colors.lightBlue,
+    marginLeft: 4,
+    fontStyle: 'italic',
   },
   monsterControls: {
     flexDirection: 'row',
@@ -554,6 +574,18 @@ const styles = StyleSheet.create({
   },
   completedBadge: {
     marginLeft: 8,
+  },
+  helpText: {
+    backgroundColor: colors.darkBlue,
+    borderRadius: 6,
+    padding: 8,
+    marginTop: 8,
+  },
+  helpTextContent: {
+    fontSize: 12,
+    color: colors.lightBlue,
+    textAlign: 'center',
+    fontStyle: 'italic',
   },
   completionRewardContainer: {
     backgroundColor: colors.successGreen,
