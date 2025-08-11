@@ -1,0 +1,288 @@
+{
+    "areas": [
+      {
+        "id": "besaid",
+        "name": "Besaid",
+        "areaReward": {
+          "item": "Pócima de Salud",
+          "quantity": 99
+        },
+        "requiredCaptures": 10,
+        "monsters": [
+          {
+            "id": "condor",
+            "name": "Condor",
+            "locations": ["Besaid Beach", "Besaid Village"],
+            "bribe": {
+              "cost": 1900,
+              "item": "Bomba de Humo",
+              "quantity": 3
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Pluma de Ave",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Pluma Suave",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            },
+            "steal": {
+              "common": [
+                {
+                  "item": "Pluma de Ave",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Pluma Suave",
+                  "quantity": 2,
+                  "rate": "Rare"
+                }
+              ]
+            }
+          },
+          {
+            "id": "dingo",
+            "name": "Dingo",
+            "locations": ["Besaid Beach", "Besaid Promontory"],
+            "bribe": {
+              "cost": 2500,
+              "item": "Polvo Somnífero",
+              "quantity": 4
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Colmillo",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Colmillo de Poder",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            },
+            "steal": {
+              "common": [
+                {
+                  "item": "Colmillo",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ]
+            }
+          },
+          {
+            "id": "flan_agua",
+            "name": "Flan de Agua",
+            "locations": ["Besaid Beach", "Underwater areas"],
+            "bribe": {
+              "cost": 6300,
+              "item": "Piedra Agua",
+              "quantity": 2
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Agua Destilada",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Esfera de Agua",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            },
+            "steal": {
+              "common": [
+                {
+                  "item": "Agua Destilada",
+                  "quantity": 2,
+                  "rate": "Common"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "kilika",
+        "name": "Kilika",
+        "areaReward": {
+          "item": "Antídoto",
+          "quantity": 99
+        },
+        "requiredCaptures": 10,
+        "monsters": [
+          {
+            "id": "dinonix",
+            "name": "Dinonix",
+            "locations": ["Kilika Woods", "Kilika Temple"],
+            "bribe": {
+              "cost": 3200,
+              "item": "Garra de Poder",
+              "quantity": 2
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Garra",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Garra de Poder",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            }
+          },
+          {
+            "id": "killer_bee",
+            "name": "Killer Bee",
+            "locations": ["Kilika Woods"],
+            "bribe": {
+              "cost": 2200,
+              "item": "Polvo Somnífero",
+              "quantity": 4
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Miel de Abeja",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Miel Real",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            }
+          },
+          {
+            "id": "flan_amarillo",
+            "name": "Flan Amarillo",
+            "locations": ["Kilika Woods", "Thunder areas"],
+            "bribe": {
+              "cost": 7500,
+              "item": "Piedra Rayo",
+              "quantity": 3
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Gelatina Eléctrica",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Esfera de Rayo",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ragora",
+            "name": "Ragora",
+            "locations": ["Kilika Port", "Underwater Kilika"],
+            "bribe": {
+              "cost": 4800,
+              "item": "Escama de Pez",
+              "quantity": 2
+            },
+            "drops": {
+              "common": [
+                {
+                  "item": "Escama de Pez",
+                  "quantity": 1,
+                  "rate": "Common"
+                }
+              ],
+              "rare": [
+                {
+                  "item": "Escama Dorada",
+                  "quantity": 1,
+                  "rate": "Rare"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "creationUnlocks": [
+      {
+        "name": "Stratoavis",
+        "requirement": "Capture 2 of each flying monster",
+        "reward": {
+          "item": "Pluma Tornado",
+          "quantity": 99
+        }
+      },
+      {
+        "name": "Malboro Menace",
+        "requirement": "Capture 1 of each Malboro type",
+        "reward": {
+          "item": "Aliento Malboro",
+          "quantity": 99
+        }
+      }
+    ],
+    "arenaCreations": [
+      {
+        "name": "Earth Eater",
+        "requirement": "Capture 5 of each land monster",
+        "difficulty": "Superboss",
+        "rewards": [
+          {
+            "item": "Talismán Maestro",
+            "quantity": 1
+          },
+          {
+            "item": "Orbe Primordial",
+            "quantity": 99
+          }
+        ]
+      },
+      {
+        "name": "Greater Sphere",
+        "requirement": "Capture 10 of each monster",
+        "difficulty": "Ultimate",
+        "rewards": [
+          {
+            "item": "Esfera Maestra",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  }
