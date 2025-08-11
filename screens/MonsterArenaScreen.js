@@ -185,14 +185,16 @@ const MonsterArenaScreen = ({ navigation }) => {
         >
           <View style={styles.areaHeaderLeft}>
             <Text style={[styles.areaTitle, area.areaCompleted && styles.completedText]}>
-              {area.zona}
+              {area.name}
             </Text>
             <View style={styles.areaRewardContainer}>
               <Ionicons name="trophy-outline" size={16} color={colors.gold} />
-              <Text style={styles.areaReward}>Recompensa: {area.objetivoZona}</Text>
+              <Text style={styles.areaReward}>
+                Recompensa: {area.areaReward.item} x{area.areaReward.quantity}
+              </Text>
             </View>
             <Text style={styles.areaProgress}>
-              {progress.captured}/{progress.total} monstruos capturados
+              {progress.captured}/{progress.total} capturas completadas
             </Text>
           </View>
           
@@ -222,15 +224,22 @@ const MonsterArenaScreen = ({ navigation }) => {
           <View style={styles.areaContent}>
             {/* Monster List */}
             <View style={styles.monstersContainer}>
-              <Text style={styles.sectionTitle}>Monstruos a Capturar:</Text>
+              <Text style={styles.sectionTitle}>
+                Monstruos a Capturar ({area.requiredCaptures} cada uno):
+              </Text>
               {area.monsters.map((monster, index) => (
                 <MonsterRow
-                  key={index}
+                  key={monster.id}
                   monster={monster}
-                  areaId={area.id}
-                  monsterIndex={index}
+                  area={area}
                 />
               ))}
+              
+              <View style={styles.helpText}>
+                <Text style={styles.helpTextContent}>
+                  💡 Mantén presionado cualquier monstruo para ver detalles completos (ubicaciones, objetos, etc.)
+                </Text>
+              </View>
             </View>
             
             {/* Area Completion Reward */}
@@ -307,7 +316,7 @@ const MonsterArenaScreen = ({ navigation }) => {
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.instructionsContainer}>
           <Text style={styles.instructionsText}>
-            💡 Toca las áreas para expandir y ver los monstruos. Usa los botones +/- para contar capturas.
+            💡 Toca las áreas para expandir. Usa +/- para contar capturas. Los datos se guardan automáticamente.
           </Text>
         </View>
 
