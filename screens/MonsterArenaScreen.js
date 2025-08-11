@@ -250,7 +250,7 @@ const MonsterArenaScreen = ({ navigation }) => {
                   <Text style={styles.completionTitle}>¡Área Completada!</Text>
                 </View>
                 <Text style={styles.completionText}>
-                  Ve al Monster Arena para recibir: {area.objetivoZona}
+                  Ve al Monster Arena para recibir: {area.areaReward.item} x{area.areaReward.quantity}
                 </Text>
               </View>
             )}
@@ -260,16 +260,15 @@ const MonsterArenaScreen = ({ navigation }) => {
     );
   };
 
-  const totalProgress = areasData.reduce((acc, area) => {
-    const progress = getAreaProgress(area);
-    return {
-      captured: acc.captured + progress.captured,
-      total: acc.total + progress.total
-    };
-  }, { captured: 0, total: 0 });
-
-  const completedAreas = areasData.filter(area => area.areaCompleted).length;
-  const totalAreas = areasData.length;
+  if (loading) {
+    return (
+      <View style={[styles.container, styles.loadingContainer]}>
+        <StatusBar barStyle="light-content" backgroundColor={colors.darkBlue} />
+        <ActivityIndicator size="large" color={colors.gold} />
+        <Text style={styles.loadingText}>Cargando datos del Monster Arena...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
