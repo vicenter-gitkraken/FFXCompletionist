@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   Text,
@@ -7,116 +7,72 @@ import {
   TouchableOpacity,
   Alert,
   StatusBar,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import MonsterDataService from '../services/MonsterDataService';
 
 const MonsterArenaScreen = ({ navigation }) => {
-  // Sample data 
-  const [areasData, setAreasData] = useState([
-    {
-      id: 1,
-      zona: "Besaid",
-      objetivoZona: "99 Pócimas de Salud", // Area completion reward from Monster Arena NPC
-      monsters: [
-        {
-          name: "Condor",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "1,900 Gil", // Amount to pay for bribe
-          bribeItem: "3 Bombas de Humo" // Item received when bribe succeeds
-        },
-        {
-          name: "Dingo",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "2,500 Gil",
-          bribeItem: "4 Polvos Somníferos"
-        },
-        {
-          name: "Flan de Agua",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "6,300 Gil",
-          bribeItem: "2 Piedras Agua"
-        }
-      ],
-      areaCompleted: false,
-      expanded: true // Start expanded for demo
-    },
-    {
-      id: 2,
-      zona: "Kilika",
-      objetivoZona: "99 Antídotos", // Area completion reward
-      monsters: [
-        {
-          name: "Dinonix",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "3,200 Gil",
-          bribeItem: "2 Garra de Poder"
-        },
-        {
-          name: "Killer Bee",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "2,200 Gil",
-          bribeItem: "4 Polvos Somníferos"
-        },
-        {
-          name: "Flan Amarillo",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "7,500 Gil",
-          bribeItem: "3 Piedras Rayo"
-        },
-        {
-          name: "Ragora",
-          required: 10,
-          captured: 0,
-          completed: false,
-          bribeAmount: "4,800 Gil",
-          bribeItem: "2 Escama de Pez"
-        }
-      ],
-      areaCompleted: false,
-      expanded: false
-    }
-  ]);
+  const [areasData, setAreasData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({
+    totalCaptured: 0,
+    totalRequired: 0,
+    completedAreas: 0,
+    totalAreas: 0,
+    completionPercentage: 0
+  });
 
-  const updateMonsterCount = (areaId, monsterIndex, increment) => {
-    setAreasData(prevData => {
-      return prevData.map(area => {
-        if (area.id === areaId) {
-          const updatedMonsters = area.monsters.map((monster, index) => {
-            if (index === monsterIndex) {
-              const newCount = Math.max(0, Math.min(monster.required, monster.captured + increment));
-              return {
-                ...monster,
-                captured: newCount,
-                completed: newCount >= monster.required
-              };
-            }
-            return monster;
-          });
-          
-          // Check if area is completed
-          const areaCompleted = updatedMonsters.every(monster => monster.completed);
-          
-          return {
-            ...area,
-            monsters: updatedMonsters,
-            areaCompleted
-          };
+  // Load data when component mounts
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      const [areas, overallStats] = await Promise.all([
+        MonsterDataService.getAreasWithProgress(),
+        MonsterDataService.getOverallStats()
+      ]);
+      
+      setAreasData(areas);
+      setStats(overallStats);
+    } catch (error) {
+      console.error('Error loading data:', error);
+      Alert.alert('Error', 'Failed to load monster data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateMonsterCount = async (monsterId, increment) => {
+    try {
+      // Find current count
+      let currentCount = 0;
+      let maxCount = 10; // default
+      
+      for (const area of areasData) {
+        const monster = area.monsters.find(m => m.id === monsterId);
+        if (monster) {
+          currentCount = monster.captured;
+          maxCount = area.requiredCaptures;
+          break;
         }
-        return area;
-      });
-    });
+      }
+
+      const newCount = Math.max(0, Math.min(maxCount, currentCount + increment));
+      
+      // Update in service
+      await MonsterDataService.updateMonsterCapture(monsterId, newCount);
+      
+      // Reload data to update UI
+      await loadData();
+      
+    } catch (error) {
+      console.error('Error updating monster count:', error);
+      Alert.alert('Error', 'Failed to update capture count. Please try again.');
+    }
   };
 
   const toggleAreaExpansion = (areaId) => {
@@ -129,30 +85,68 @@ const MonsterArenaScreen = ({ navigation }) => {
   };
 
   const getAreaProgress = (area) => {
-    const totalRequired = area.monsters.reduce((sum, monster) => sum + monster.required, 0);
+    const totalRequired = area.monsters.length * area.requiredCaptures;
     const totalCaptured = area.monsters.reduce((sum, monster) => sum + monster.captured, 0);
     return { captured: totalCaptured, total: totalRequired };
   };
 
-  const MonsterRow = ({ monster, areaId, monsterIndex }) => (
-    <View style={styles.monsterRow}>
+  const showMonsterDetails = (monster, areaName) => {
+    const dropsList = [
+      ...monster.drops.common.map(drop => `${drop.item} x${drop.quantity} (${drop.rate})`),
+      ...monster.drops.rare.map(drop => `${drop.item} x${drop.quantity} (${drop.rate})`)
+    ];
+    
+    const stealsList = monster.steal ? [
+      ...(monster.steal.common || []).map(steal => `${steal.item} x${steal.quantity} (${steal.rate})`),
+      ...(monster.steal.rare || []).map(steal => `${steal.item} x${steal.quantity} (${steal.rate})`)
+    ] : [];
+
+    const locations = monster.locations.join(', ');
+    
+    let message = `📍 Ubicaciones: ${locations}\n\n`;
+    message += `💰 Soborno: ${monster.bribe.cost.toLocaleString()} Gil → ${monster.bribe.item} x${monster.bribe.quantity}\n\n`;
+    
+    if (dropsList.length > 0) {
+      message += `🎁 Objetos que suelta:\n${dropsList.join('\n')}\n\n`;
+    }
+    
+    if (stealsList.length > 0) {
+      message += `👤 Objetos que se pueden robar:\n${stealsList.join('\n')}`;
+    }
+
+    Alert.alert(`${monster.name} - ${areaName}`, message, [{ text: "OK" }]);
+  };
+
+  const MonsterRow = ({ monster, area }) => (
+    <TouchableOpacity
+      style={styles.monsterRow}
+      onLongPress={() => showMonsterDetails(monster, area.name)}
+    >
       <View style={styles.monsterInfo}>
         <Text style={styles.monsterName}>{monster.name}</Text>
         <Text style={styles.monsterProgress}>
-          Capturados: {monster.captured}/{monster.required}
+          Capturados: {monster.captured}/{area.requiredCaptures}
         </Text>
         <View style={styles.bribeInfo}>
           <Ionicons name="cash-outline" size={12} color={colors.gold} />
           <Text style={styles.bribeText}>
-            {monster.bribeAmount} → {monster.bribeItem}
+            {monster.bribe.cost.toLocaleString()} Gil → {monster.bribe.item} x{monster.bribe.quantity}
           </Text>
         </View>
+        {monster.locations && monster.locations.length > 0 && (
+          <View style={styles.locationInfo}>
+            <Ionicons name="location-outline" size={10} color={colors.lightBlue} />
+            <Text style={styles.locationText}>
+              {monster.locations[0]}{monster.locations.length > 1 ? ` +${monster.locations.length - 1} más` : ''}
+            </Text>
+          </View>
+        )}
       </View>
       
       <View style={styles.monsterControls}>
         <TouchableOpacity
           style={[styles.controlButton, styles.decrementButton]}
-          onPress={() => updateMonsterCount(areaId, monsterIndex, -1)}
+          onPress={() => updateMonsterCount(monster.id, -1)}
           disabled={monster.captured <= 0}
         >
           <Ionicons name="remove" size={16} color="white" />
@@ -286,7 +280,7 @@ const MonsterArenaScreen = ({ navigation }) => {
             style={styles.infoButton}
             onPress={() => Alert.alert(
               'Monster Arena',
-              'Captura monstruos para desbloquear recompensas.\n\n💰 Cada monstruo muestra su información de soborno debajo del contador.'
+              'Captura monstruos para desbloquear recompensas.\n\n💡 Mantén presionado cualquier monstruo para ver información detallada.\n\n🔄 Los datos se guardan automáticamente.'
             )}
           >
             <Ionicons name="information-circle-outline" size={24} color={colors.gold} />
