@@ -139,7 +139,7 @@ const MonsterArenaScreen = ({ navigation }) => {
       <View style={styles.monsterInfo}>
         <Text style={styles.monsterName}>{monster.name}</Text>
         <Text style={styles.monsterProgress}>
-          Capturados: {monster.captured}/{monster.required}
+          Capturats: {monster.captured}/{monster.required}
         </Text>
         <View style={styles.bribeInfo}>
           <Ionicons name="cash-outline" size={12} color={colors.gold} />
@@ -198,7 +198,7 @@ const MonsterArenaScreen = ({ navigation }) => {
               <Text style={styles.areaReward}>Recompensa: {area.objetivoZona}</Text>
             </View>
             <Text style={styles.areaProgress}>
-              {progress.captured}/{progress.total} monstruos capturados
+              {progress.captured}/{progress.total} monstres capturats
             </Text>
           </View>
           
@@ -228,7 +228,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           <View style={styles.areaContent}>
             {/* Monster List */}
             <View style={styles.monstersContainer}>
-              <Text style={styles.sectionTitle}>Monstruos a Capturar:</Text>
+              <Text style={styles.sectionTitle}>Monstres a Capturar:</Text>
               {area.monsters.map((monster, index) => (
                 <MonsterRow
                   key={index}
@@ -244,10 +244,10 @@ const MonsterArenaScreen = ({ navigation }) => {
               <View style={styles.completionRewardContainer}>
                 <View style={styles.completionHeader}>
                   <Ionicons name="trophy" size={20} color={colors.gold} />
-                  <Text style={styles.completionTitle}>¡Área Completada!</Text>
+                  <Text style={styles.completionTitle}>Àrea Completada!</Text>
                 </View>
                 <Text style={styles.completionText}>
-                  Ve al Monster Arena para recibir: {area.objetivoZona}
+                  Ves al Monster Arena per rebre: {area.objetivoZona}
                 </Text>
               </View>
             )}
@@ -286,7 +286,7 @@ const MonsterArenaScreen = ({ navigation }) => {
             style={styles.infoButton}
             onPress={() => Alert.alert(
               'Monster Arena',
-              'Captura monstruos para desbloquear recompensas.\n\n💰 Cada monstruo muestra su información de soborno debajo del contador.'
+              'Captura monstres per desbloquejar recompenses.\n\n💰 Cada monstre mostra la seva informació de suborn sota el comptador.'
             )}
           >
             <Ionicons name="information-circle-outline" size={24} color={colors.gold} />
@@ -296,15 +296,15 @@ const MonsterArenaScreen = ({ navigation }) => {
         <View style={styles.statsContainer}>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{completedAreas}/{totalAreas}</Text>
-            <Text style={styles.statLabel}>Áreas Completadas</Text>
+            <Text style={styles.statLabel}>Àrees Completades</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{totalProgress.captured}</Text>
-            <Text style={styles.statLabel}>Total Capturados</Text>
+            <Text style={styles.statLabel}>Total Capturats</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{totalProgress.total}</Text>
-            <Text style={styles.statLabel}>Total Requeridos</Text>
+            <Text style={styles.statLabel}>Total Requerits</Text>
           </View>
         </View>
       </View>
@@ -313,7 +313,7 @@ const MonsterArenaScreen = ({ navigation }) => {
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.instructionsContainer}>
           <Text style={styles.instructionsText}>
-            💡 Toca las áreas para expandir y ver los monstruos. Usa los botones +/- para contar capturas.
+            💡 Toca les àrees per expandir i veure els monstres. Usa els botons +/- per comptar captures.
           </Text>
         </View>
 
