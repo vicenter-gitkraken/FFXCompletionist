@@ -20,7 +20,7 @@ const Stack = createStackNavigator();
 // Your home screen component
 function HomeScreen({ navigation }) {
   const showComingSoon = (section) => {
-    Alert.alert('Coming Soon!', `${section} section will be available soon.`);
+    Alert.alert('Ben aviat!', `La secció ${section} estarà disponible ben aviat.`);
   };
 
   const navigateToMonsterArena = () => {
@@ -50,7 +50,7 @@ function HomeScreen({ navigation }) {
             <Ionicons name="star" size={80} color={colors.gold} />
           </View>
           <Text style={styles.title}>FFX Completionist</Text>
-          <Text style={styles.subtitle}>Track your journey through Spira</Text>
+          <Text style={styles.subtitle}>Segueix el teu viatge per Spira</Text>
         </View>
 
 
@@ -59,18 +59,18 @@ function HomeScreen({ navigation }) {
         <View style={styles.categoriesContainer}>
           <View style={styles.categoryRow}>
             <CategoryCard
-              title="Items"
+              title="Objectes"
               count={45}
               total={68}
               iconName="bag-outline"
-              onPress={() => showComingSoon('Items')}
+              onPress={() => showComingSoon('Objectes')}
             />
             <CategoryCard
-              title="Weapons"
+              title="Armes"
               count={23}
               total={45}
               iconName="sword-outline"
-              onPress={() => showComingSoon('Weapons')}
+              onPress={() => showComingSoon('Armes')}
             />
           </View>
 
@@ -83,51 +83,51 @@ function HomeScreen({ navigation }) {
               onPress={navigateToMonsterArena}
             />
             <CategoryCard
-              title="Celestial"
+              title="Celestials"
               count={2}
               total={7}
               iconName="flash-outline"
-              onPress={() => showComingSoon('Celestial Weapons')}
+              onPress={() => showComingSoon('Armes Celestials')}
             />
           </View>
 
           <View style={styles.categoryRow}>
             <CategoryCard
-              title="Blitzball"
+              title="Blitzbol"
               count={12}
               total={32}
               iconName="football-outline"
-              onPress={() => showComingSoon('Blitzball')}
+              onPress={() => showComingSoon('Blitzbol')}
             />
             <CategoryCard
               title="Al Bhed"
               count={18}
               total={26}
               iconName="book-outline"
-              onPress={() => showComingSoon('Al Bhed Primers')}
+              onPress={() => showComingSoon('Manuals d\'Al Bhed')}
             />
           </View>
         </View>
 
         {/* Quick Actions */}
         <View style={styles.quickActionsContainer}>
-          <Text style={styles.quickActionsTitle}>Quick Actions</Text>
-          
+          <Text style={styles.quickActionsTitle}>Accions Ràpides</Text>
+
           <View style={styles.buttonRow}>
             <TouchableOpacity
               style={styles.actionButton}
-              onPress={() => showComingSoon('Backup Data')}
+              onPress={() => showComingSoon('Còpia de Seguretat')}
             >
               <Ionicons name="cloud-upload-outline" size={20} color="white" />
-              <Text style={styles.buttonText}>Backup Data</Text>
+              <Text style={styles.buttonText}>Còpia de Seguretat</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.actionButton}
-              onPress={() => showComingSoon('Settings')}
+              onPress={() => showComingSoon('Configuració')}
             >
               <Ionicons name="settings-outline" size={20} color="white" />
-              <Text style={styles.buttonText}>Settings</Text>
+              <Text style={styles.buttonText}>Configuració</Text>
             </TouchableOpacity>
           </View>
         </View>
