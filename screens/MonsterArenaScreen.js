@@ -16,31 +16,31 @@ const MonsterArenaScreen = ({ navigation }) => {
     {
       id: 1,
       zona: "Besaid",
-      objetivoZona: "99 Pócimas de Salud", // Area completion reward from Monster Arena NPC
+      objetivoZona: "99 Pócimas de Saúde", // Area completion reward from Monster Arena NPC
       monsters: [
         {
           name: "Condor",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "1,900 Gil", // Amount to pay for bribe
-          bribeItem: "3 Bombas de Humo" // Item received when bribe succeeds
+          bribeAmount: "1.900 Gil", // Amount to pay for bribe
+          bribeItem: "3 Bombas de Fume" // Item received when bribe succeeds
         },
         {
           name: "Dingo",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "2,500 Gil",
-          bribeItem: "4 Polvos Somníferos"
+          bribeAmount: "2.500 Gil",
+          bribeItem: "4 Po Somníferos"
         },
         {
-          name: "Flan de Agua",
+          name: "Flan de Auga",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "6,300 Gil",
-          bribeItem: "2 Piedras Agua"
+          bribeAmount: "6.300 Gil",
+          bribeItem: "2 Pedras de Auga"
         }
       ],
       areaCompleted: false,
@@ -56,32 +56,32 @@ const MonsterArenaScreen = ({ navigation }) => {
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "3,200 Gil",
-          bribeItem: "2 Garra de Poder"
+          bribeAmount: "3.200 Gil",
+          bribeItem: "2 Gadoupas de Poder"
         },
         {
           name: "Killer Bee",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "2,200 Gil",
-          bribeItem: "4 Polvos Somníferos"
+          bribeAmount: "2.200 Gil",
+          bribeItem: "4 Po Somníferos"
         },
         {
-          name: "Flan Amarillo",
+          name: "Flan Amarelo",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "7,500 Gil",
-          bribeItem: "3 Piedras Rayo"
+          bribeAmount: "7.500 Gil",
+          bribeItem: "3 Pedras de Raio"
         },
         {
           name: "Ragora",
           required: 10,
           captured: 0,
           completed: false,
-          bribeAmount: "4,800 Gil",
-          bribeItem: "2 Escama de Pez"
+          bribeAmount: "4.800 Gil",
+          bribeItem: "2 Escamas de Peixe"
         }
       ],
       areaCompleted: false,
@@ -198,7 +198,7 @@ const MonsterArenaScreen = ({ navigation }) => {
               <Text style={styles.areaReward}>Recompensa: {area.objetivoZona}</Text>
             </View>
             <Text style={styles.areaProgress}>
-              {progress.captured}/{progress.total} monstruos capturados
+              {progress.captured}/{progress.total} monstros capturados
             </Text>
           </View>
           
@@ -228,7 +228,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           <View style={styles.areaContent}>
             {/* Monster List */}
             <View style={styles.monstersContainer}>
-              <Text style={styles.sectionTitle}>Monstruos a Capturar:</Text>
+              <Text style={styles.sectionTitle}>Monstros a Capturar:</Text>
               {area.monsters.map((monster, index) => (
                 <MonsterRow
                   key={index}
@@ -244,10 +244,10 @@ const MonsterArenaScreen = ({ navigation }) => {
               <View style={styles.completionRewardContainer}>
                 <View style={styles.completionHeader}>
                   <Ionicons name="trophy" size={20} color={colors.gold} />
-                  <Text style={styles.completionTitle}>¡Área Completada!</Text>
+                  <Text style={styles.completionTitle}>Área Completada!</Text>
                 </View>
                 <Text style={styles.completionText}>
-                  Ve al Monster Arena para recibir: {area.objetivoZona}
+                  Vai ao Monster Arena para recibir: {area.objetivoZona}
                 </Text>
               </View>
             )}
@@ -286,7 +286,7 @@ const MonsterArenaScreen = ({ navigation }) => {
             style={styles.infoButton}
             onPress={() => Alert.alert(
               'Monster Arena',
-              'Captura monstruos para desbloquear recompensas.\n\n💰 Cada monstruo muestra su información de soborno debajo del contador.'
+              'Captura monstros para desbloquear recompensas.\n\n💰 Cada monstro mostra a súa información de suborno debaixo do contador.'
             )}
           >
             <Ionicons name="information-circle-outline" size={24} color={colors.gold} />
@@ -304,7 +304,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{totalProgress.total}</Text>
-            <Text style={styles.statLabel}>Total Requeridos</Text>
+            <Text style={styles.statLabel}>Total Requiridos</Text>
           </View>
         </View>
       </View>
@@ -313,7 +313,7 @@ const MonsterArenaScreen = ({ navigation }) => {
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.instructionsContainer}>
           <Text style={styles.instructionsText}>
-            💡 Toca las áreas para expandir y ver los monstruos. Usa los botones +/- para contar capturas.
+            💡 Toca as áreas para expandir e ver os monstros. Usa os botóns +/- para contar capturas.
           </Text>
         </View>
 

@@ -20,7 +20,7 @@ const Stack = createStackNavigator();
 // Your home screen component
 function HomeScreen({ navigation }) {
   const showComingSoon = (section) => {
-    Alert.alert('Coming Soon!', `${section} section will be available soon.`);
+    Alert.alert('Proximamente!', `A sección ${section} estará dispoñible en breve.`);
   };
 
   const navigateToMonsterArena = () => {
@@ -50,7 +50,7 @@ function HomeScreen({ navigation }) {
             <Ionicons name="star" size={80} color={colors.gold} />
           </View>
           <Text style={styles.title}>FFX Completionist</Text>
-          <Text style={styles.subtitle}>Track your journey through Spira</Text>
+          <Text style={styles.subtitle}>Segue a túa viaxe por Spira</Text>
         </View>
 
 
@@ -59,18 +59,18 @@ function HomeScreen({ navigation }) {
         <View style={styles.categoriesContainer}>
           <View style={styles.categoryRow}>
             <CategoryCard
-              title="Items"
+              title="Obxectos"
               count={45}
               total={68}
               iconName="bag-outline"
-              onPress={() => showComingSoon('Items')}
+              onPress={() => showComingSoon('Obxectos')}
             />
             <CategoryCard
-              title="Weapons"
+              title="Armas"
               count={23}
               total={45}
               iconName="sword-outline"
-              onPress={() => showComingSoon('Weapons')}
+              onPress={() => showComingSoon('Armas')}
             />
           </View>
 
@@ -83,11 +83,11 @@ function HomeScreen({ navigation }) {
               onPress={navigateToMonsterArena}
             />
             <CategoryCard
-              title="Celestial"
+              title="Celestiais"
               count={2}
               total={7}
               iconName="flash-outline"
-              onPress={() => showComingSoon('Celestial Weapons')}
+              onPress={() => showComingSoon('Armas Celestiais')}
             />
           </View>
 
@@ -104,30 +104,30 @@ function HomeScreen({ navigation }) {
               count={18}
               total={26}
               iconName="book-outline"
-              onPress={() => showComingSoon('Al Bhed Primers')}
+              onPress={() => showComingSoon('Manuais Al Bhed')}
             />
           </View>
         </View>
 
         {/* Quick Actions */}
         <View style={styles.quickActionsContainer}>
-          <Text style={styles.quickActionsTitle}>Quick Actions</Text>
+          <Text style={styles.quickActionsTitle}>Accións Rápidas</Text>
           
           <View style={styles.buttonRow}>
             <TouchableOpacity
               style={styles.actionButton}
-              onPress={() => showComingSoon('Backup Data')}
+              onPress={() => showComingSoon('Copia de Seguridade')}
             >
               <Ionicons name="cloud-upload-outline" size={20} color="white" />
-              <Text style={styles.buttonText}>Backup Data</Text>
+              <Text style={styles.buttonText}>Copia de Seguridade</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.actionButton}
-              onPress={() => showComingSoon('Settings')}
+              onPress={() => showComingSoon('Axustes')}
             >
               <Ionicons name="settings-outline" size={20} color="white" />
-              <Text style={styles.buttonText}>Settings</Text>
+              <Text style={styles.buttonText}>Axustes</Text>
             </TouchableOpacity>
           </View>
         </View>
