@@ -130,6 +130,24 @@ function HomeScreen({ navigation }) {
               <Text style={styles.buttonText}>Settings</Text>
             </TouchableOpacity>
           </View>
+
+          <View style={[styles.buttonRow, styles.buttonRowSpacing]}>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => showComingSoon('Dark Theme')}
+            >
+              <Ionicons name="moon-outline" size={20} color="white" />
+              <Text style={styles.buttonText}>Dark Theme</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => showComingSoon('Logout')}
+            >
+              <Ionicons name="log-out-outline" size={20} color="white" />
+              <Text style={styles.buttonText}>Logout</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -277,6 +295,9 @@ const styles = StyleSheet.create({
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  buttonRowSpacing: {
+    marginTop: 12,
   },
   actionButton: {
     flex: 1,
