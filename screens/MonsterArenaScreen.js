@@ -16,7 +16,7 @@ const MonsterArenaScreen = ({ navigation }) => {
     {
       id: 1,
       zona: "Besaid",
-      objetivoZona: "99 Pócimas de Salud", // Area completion reward from Monster Arena NPC
+      objetivoZona: "99 Pocions de Salut", // Area completion reward from Monster Arena NPC
       monsters: [
         {
           name: "Condor",
@@ -24,7 +24,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           captured: 0,
           completed: false,
           bribeAmount: "1,900 Gil", // Amount to pay for bribe
-          bribeItem: "3 Bombas de Humo" // Item received when bribe succeeds
+          bribeItem: "3 Bombes de Fum" // Item received when bribe succeeds
         },
         {
           name: "Dingo",
@@ -32,15 +32,15 @@ const MonsterArenaScreen = ({ navigation }) => {
           captured: 0,
           completed: false,
           bribeAmount: "2,500 Gil",
-          bribeItem: "4 Polvos Somníferos"
+          bribeItem: "4 Pólvores Somníferes"
         },
         {
-          name: "Flan de Agua",
+          name: "Flam d'Aigua",
           required: 10,
           captured: 0,
           completed: false,
           bribeAmount: "6,300 Gil",
-          bribeItem: "2 Piedras Agua"
+          bribeItem: "2 Pedres d'Aigua"
         }
       ],
       areaCompleted: false,
@@ -49,7 +49,7 @@ const MonsterArenaScreen = ({ navigation }) => {
     {
       id: 2,
       zona: "Kilika",
-      objetivoZona: "99 Antídotos", // Area completion reward
+      objetivoZona: "99 Antídots", // Area completion reward
       monsters: [
         {
           name: "Dinonix",
@@ -57,7 +57,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           captured: 0,
           completed: false,
           bribeAmount: "3,200 Gil",
-          bribeItem: "2 Garra de Poder"
+          bribeItem: "2 Urpes de Poder"
         },
         {
           name: "Killer Bee",
@@ -65,15 +65,15 @@ const MonsterArenaScreen = ({ navigation }) => {
           captured: 0,
           completed: false,
           bribeAmount: "2,200 Gil",
-          bribeItem: "4 Polvos Somníferos"
+          bribeItem: "4 Pólvores Somníferes"
         },
         {
-          name: "Flan Amarillo",
+          name: "Flam Groc",
           required: 10,
           captured: 0,
           completed: false,
           bribeAmount: "7,500 Gil",
-          bribeItem: "3 Piedras Rayo"
+          bribeItem: "3 Pedres de Llamp"
         },
         {
           name: "Ragora",
@@ -81,7 +81,7 @@ const MonsterArenaScreen = ({ navigation }) => {
           captured: 0,
           completed: false,
           bribeAmount: "4,800 Gil",
-          bribeItem: "2 Escama de Pez"
+          bribeItem: "2 Escates de Peix"
         }
       ],
       areaCompleted: false,
